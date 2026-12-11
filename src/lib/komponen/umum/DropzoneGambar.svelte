@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { formatUkuranByte } from '#lib/utilities/format';
 	import type { MetadataGambar } from '#lib/types';
-	import { ImageUp, Sparkles, Upload } from '@lucide/svelte';
+	import { Image, ImageUp, Upload } from '@lucide/svelte';
 
 	interface Props {
 		idInput: string;
@@ -24,7 +24,7 @@
 		previewUrl = null,
 		onPilihFile,
 		onMuatContoh,
-		teksTombolContoh = 'Muat Gambar Contoh Cirebon'
+		teksTombolContoh = 'Muat Foto Contoh (Candi Brahu)'
 	}: Props = $props();
 
 	let sedangDiseret = $state(false);
@@ -62,7 +62,7 @@
 				disabled={sedangMemuat}
 				class="inline-flex items-center gap-1.5 rounded-md border border-[var(--garis-halus)] px-2.5 py-1 text-xs font-medium text-[var(--aksen-cyan)] transition-colors hover:border-[var(--garis-tegas)] hover:bg-[var(--aksen-cyan-lembut)] disabled:opacity-50"
 			>
-				<Sparkles class="h-3.5 w-3.5" aria-hidden="true" />
+				<Image class="h-3.5 w-3.5" aria-hidden="true" />
 				<span>{teksTombolContoh}</span>
 			</button>
 		{/if}

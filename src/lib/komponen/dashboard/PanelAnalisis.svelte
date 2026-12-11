@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { buatFileGambarContohCirebon } from '#lib/gambar/gambarContoh';
+	import { muatFileFotoContohNusantara } from '#lib/gambar/gambarContoh';
 	import { bacaFileGambarKeRgba, type DataGambarTerbaca } from '#lib/gambar/muatGambar';
 	import { buatObjectUrlDariPiksel } from '#lib/gambar/visualKanvas';
 	import OrnamenMegaMendung from '#lib/komponen/brand/OrnamenMegaMendung.svelte';
@@ -189,7 +189,7 @@
 			return;
 		}
 
-		const contoh = await buatFileGambarContohCirebon(480, 320);
+		const contoh = await muatFileFotoContohNusantara();
 		await pilihGambarUtama(contoh);
 	}
 </script>

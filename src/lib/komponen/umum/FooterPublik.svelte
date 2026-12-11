@@ -77,7 +77,10 @@
 		<div
 			class="mt-10 flex flex-col gap-3 border-t border-[var(--garis-halus)] pt-6 text-xs text-[var(--teks-redup)] sm:flex-row sm:items-center sm:justify-between"
 		>
-			<p>StegraX · Steganografi Online. Lisensi MIT.</p>
+			<p>
+				StegraX · Steganografi Online (MIT). Foto Candi Brahu &amp; Candi Bajang Ratu oleh
+				Anandajoti Bhikkhu (CC BY 2.0).
+			</p>
 			<p>
 				Peringatan keamanan: metode LSB ditujukan untuk edukasi dan steganografi dasar, bukan
 				pengganti kriptografi kuat.

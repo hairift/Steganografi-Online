@@ -10,95 +10,145 @@
 {#if posisi === 'pembatas'}
 	<div class={`w-full overflow-hidden py-3 ${kelas}`} aria-hidden="true">
 		<svg
-			viewBox="0 0 1200 64"
+			viewBox="0 0 1200 72"
 			fill="none"
 			preserveAspectRatio="none"
-			class="h-10 w-full opacity-45"
+			class="h-12 w-full opacity-65"
 		>
+			<!-- Lapis luar Mega Mendung dengan ujung ikalan khas Cirebon -->
 			<path
-				d="M0 44C60 44 82 22 140 22C184 22 204 42 250 42C298 42 328 16 392 16C448 16 472 44 532 44C588 44 616 20 676 20C732 20 758 44 818 44C874 44 902 18 964 18C1022 18 1052 44 1112 44C1152 44 1176 32 1200 28"
+				d="M0 54 C38 54 58 28 98 28 C126 28 134 48 164 46 C194 44 214 14 268 14 C318 14 334 46 376 46 C408 46 420 26 456 26 C496 26 518 52 568 52 C618 52 638 16 694 16 C746 16 764 46 808 46 C842 46 856 24 894 24 C934 24 956 50 1006 50 C1054 50 1076 18 1128 18 C1164 18 1182 38 1200 42"
 				stroke="var(--aksen-cyan)"
 				stroke-opacity="0.45"
-				stroke-width="1.6"
+				stroke-width="1.5"
+				stroke-linecap="round"
+			/>
+			<!-- Lapis konsentris kedua mengikuti kontur -->
+			<path
+				d="M0 62 C44 62 64 36 102 36 C126 36 138 54 168 52 C202 50 220 22 268 22 C312 22 332 54 378 54 C412 54 426 34 458 34 C494 34 516 60 568 60 C620 60 640 24 694 24 C742 24 764 54 810 54 C846 54 862 32 896 32 C932 32 954 58 1006 58 C1056 58 1080 26 1128 26 C1160 26 1180 46 1200 50"
+				stroke="var(--aksen-biru)"
+				stroke-opacity="0.55"
+				stroke-width="1.3"
+				stroke-linecap="round"
+			/>
+			<!-- Ikalan spiral kecil pada puncak awan -->
+			<path
+				d="M254 29 C264 25 276 28 278 36 C280 43 272 47 266 44 C261 41 263 35 268 35"
+				stroke="var(--aksen-cyan)"
+				stroke-opacity="0.5"
+				stroke-width="1.2"
 				stroke-linecap="round"
 			/>
 			<path
-				d="M0 54C75 54 102 34 166 34C224 34 252 54 316 54C378 54 410 30 478 30C538 30 568 54 634 54C696 54 724 32 790 32C854 32 886 54 948 54C1010 54 1042 30 1104 30C1148 30 1176 42 1200 46"
-				stroke="var(--aksen-biru)"
-				stroke-opacity="0.45"
-				stroke-width="1.4"
+				d="M680 31 C690 27 702 30 704 38 C706 45 698 49 692 46 C687 43 689 37 694 37"
+				stroke="var(--aksen-cyan)"
+				stroke-opacity="0.5"
+				stroke-width="1.2"
 				stroke-linecap="round"
 			/>
 		</svg>
 	</div>
 {:else if posisi === 'kosong'}
-	<svg viewBox="0 0 160 88" fill="none" aria-hidden="true" class={`h-20 w-36 opacity-80 ${kelas}`}>
+	<svg viewBox="0 0 220 110" fill="none" aria-hidden="true" class={`h-24 w-48 opacity-90 ${kelas}`}>
+		<!-- Lapis 1 (luar) Mega Mendung dengan spiral ukelan kiri dan kanan -->
 		<path
-			d="M22 62C22 50.5 31 41.2 42.4 41.2C46.5 31.8 55.8 25.8 66.4 26.8C76.7 27.7 84.8 35.6 86 45.7C92 47.6 96.4 53.3 96.4 60.1C96.4 68.5 89.4 75 80.7 75H35.3C27.8 75 22 69.2 22 62Z"
+			d="M46 82 C26 82 14 68 18 52 C21 40 34 35 45 41 C49 26 65 18 82 22 C93 12 114 10 128 20 C145 14 166 22 172 39 C186 36 200 44 202 58 C204 72 191 82 174 82 Z"
+			fill="#0B1E47"
+			fill-opacity="0.45"
 			stroke="var(--aksen-cyan)"
-			stroke-opacity="0.65"
-			stroke-width="2"
-		/>
-		<path
-			d="M36 62.5C36 56.4 40.9 51.5 47 51.5C49.5 44.5 56.2 39.8 63.9 40.3C71.4 40.8 77.4 46.4 78.4 53.8C82.4 55 85 58.6 85 62.5"
-			stroke="var(--aksen-biru)"
 			stroke-opacity="0.7"
-			stroke-width="1.8"
+			stroke-width="1.7"
+			stroke-linejoin="round"
+		/>
+		<!-- Lapis 2 (konsentris tengah) -->
+		<path
+			d="M52 77 C36 77 27 66 30 55 C33 46 43 43 51 48 C56 35 69 29 83 32 C94 23 113 21 126 30 C141 25 159 32 164 46 C175 44 186 50 187 61 C188 71 178 77 165 77 Z"
+			fill="#133475"
+			fill-opacity="0.45"
+			stroke="#3B82F6"
+			stroke-opacity="0.8"
+			stroke-width="1.4"
+			stroke-linejoin="round"
+		/>
+		<!-- Lapis 3 (dalam) -->
+		<path
+			d="M62 72 C51 72 44 64 47 56 C49 50 57 48 63 52 C68 42 78 38 89 40 C98 34 112 33 122 39 C134 36 147 41 151 52 C159 51 166 55 167 62 C168 68 161 72 152 72 Z"
+			fill="#1E4FB0"
+			fill-opacity="0.4"
+			stroke="#7DD3FC"
+			stroke-opacity="0.65"
+			stroke-width="1.2"
+		/>
+		<!-- Ikalan spiral kiri dan kanan khas batik Cirebon -->
+		<path
+			d="M37 64 C32 61 32 54 37 51 C42 48 48 52 47 58 C46 62 41 63 39 59"
+			stroke="var(--aksen-cyan)"
+			stroke-opacity="0.85"
+			stroke-width="1.4"
 			stroke-linecap="round"
 		/>
 		<path
-			d="M98 48C102 42.4 109.5 39.2 116.8 40.8C123.5 42.2 128.4 47.4 129.4 54C133.5 55.4 136.5 59.3 136.5 64C136.5 69.8 131.6 74.5 125.6 74.5H100"
+			d="M179 64 C184 61 184 54 179 51 C174 48 168 52 169 58 C170 62 175 63 177 59"
 			stroke="var(--aksen-cyan)"
-			stroke-opacity="0.4"
-			stroke-width="1.6"
+			stroke-opacity="0.85"
+			stroke-width="1.4"
 			stroke-linecap="round"
-		/>
-		<rect
-			x="64"
-			y="13"
-			width="6"
-			height="6"
-			rx="1.2"
-			fill="var(--aksen-cyan)"
-			fill-opacity="0.75"
-		/>
-		<rect
-			x="76"
-			y="10"
-			width="6"
-			height="6"
-			rx="1.2"
-			fill="var(--aksen-biru)"
-			fill-opacity="0.75"
-		/>
-		<rect
-			x="88"
-			y="13"
-			width="6"
-			height="6"
-			rx="1.2"
-			fill="var(--aksen-cyan)"
-			fill-opacity="0.55"
 		/>
 	</svg>
 {:else}
+	<!-- Ornamen sudut bertumpuk khas Batik Mega Mendung Cirebon -->
 	<svg
-		viewBox="0 0 360 180"
+		viewBox="0 0 420 220"
 		fill="none"
 		aria-hidden="true"
 		class={`pointer-events-none select-none ${kelas}`}
 	>
+		<!-- Awan belakang -->
 		<path
-			d="M28 152C28 124 50 102 78 102C88 78 111 63 137 66C162 68 182 88 185 113C200 118 211 132 211 148C211 168 194 180 172 180H62C42 180 28 168 28 152Z"
-			stroke="var(--aksen-cyan)"
-			stroke-opacity="0.22"
-			stroke-width="2"
+			d="M18 220 C12 184 36 154 70 156 C82 124 118 106 154 118 C176 92 222 92 246 118 C276 106 314 118 326 148 C356 142 388 162 392 192 C394 205 388 214 380 220 Z"
+			fill="#0A1A3E"
+			fill-opacity="0.72"
+			stroke="#1D4ED8"
+			stroke-opacity="0.5"
+			stroke-width="1.6"
+		/>
+		<!-- Garis kontur bertingkat awan belakang -->
+		<path
+			d="M36 220 C32 192 52 168 80 170 C92 142 122 126 154 136 C176 114 218 114 240 136 C268 126 300 136 312 162 C338 158 364 174 368 198"
+			stroke="#38BDF8"
+			stroke-opacity="0.35"
+			stroke-width="1.3"
+			stroke-linecap="round"
+		/>
+		<!-- Awan depan sudut dengan ikalan spiral -->
+		<path
+			d="M92 220 C88 192 108 172 134 176 C148 152 180 142 208 154 C228 134 268 134 290 156 C318 148 348 162 356 188 C374 186 392 198 394 220 Z"
+			fill="#0E2558"
+			fill-opacity="0.82"
+			stroke="#38BDF8"
+			stroke-opacity="0.55"
+			stroke-width="1.6"
 		/>
 		<path
-			d="M170 158C170 138 186 122 206 122C214 104 232 93 252 95C271 97 286 112 288 131C300 135 308 146 308 159C308 172 296 180 280 180H192"
-			stroke="var(--aksen-biru)"
-			stroke-opacity="0.28"
-			stroke-width="2"
+			d="M114 220 C112 198 128 184 148 187 C162 167 188 160 212 170 C230 152 264 152 282 170 C306 164 330 176 336 198"
+			stroke="#60A5FA"
+			stroke-opacity="0.45"
+			stroke-width="1.3"
+			stroke-linecap="round"
+		/>
+		<path
+			d="M126 196 C118 192 117 182 124 177 C131 172 140 177 139 185 C138 191 131 193 128 188"
+			stroke="#38BDF8"
+			stroke-opacity="0.65"
+			stroke-width="1.4"
+			stroke-linecap="round"
+		/>
+		<path
+			d="M342 196 C350 192 351 182 344 177 C337 172 328 177 329 185 C330 191 337 193 340 188"
+			stroke="#38BDF8"
+			stroke-opacity="0.65"
+			stroke-width="1.4"
+			stroke-linecap="round"
 		/>
 	</svg>
 {/if}

@@ -49,10 +49,10 @@ async function jalankan() {
 				fullPage: false
 			});
 
-			// 3. Dashboard encode (awal dengan gambar contoh terisi)
+			// 3. Dashboard encode (awal dengan foto contoh Candi Brahu terisi)
 			await page.goto(`${BASE_URL}/aplikasi?tab=encode`, { waitUntil: 'networkidle' });
-			await page.getByRole('button', { name: /Muat Gambar Contoh Cirebon/i }).click();
-			await page.getByText('contoh-cirebon-megamendung.png').waitFor({ state: 'visible' });
+			await page.getByRole('button', { name: /Muat Foto Contoh/i }).click();
+			await page.getByText('contoh-candi-brahu.jpg').waitFor({ state: 'visible' });
 			await page.screenshot({
 				path: path.join(DIR_SCREENSHOT, 'dashboard-encode.png'),
 				fullPage: false
@@ -65,6 +65,7 @@ async function jalankan() {
 			await page.getByLabel(/Password Enkripsi/i).fill(passContoh);
 			await page.getByRole('button', { name: /Sisipkan Pesan/i }).click();
 			await page.getByText('Siap Diunduh').waitFor({ state: 'visible', timeout: 20_000 });
+			await page.evaluate(() => window.scrollTo(0, 0));
 			await page.screenshot({
 				path: path.join(DIR_SCREENSHOT, 'hasil-encode.png'),
 				fullPage: false

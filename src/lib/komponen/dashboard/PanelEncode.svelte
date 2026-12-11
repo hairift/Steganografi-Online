@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { OVERHEAD_ENKRIPSI_BYTE } from '#lib/algoritma/lsb';
-	import { buatFileGambarContohCirebon } from '#lib/gambar/gambarContoh';
+	import { muatFileFotoContohNusantara } from '#lib/gambar/gambarContoh';
 	import { bacaFileGambarKeRgba, type DataGambarTerbaca } from '#lib/gambar/muatGambar';
 	import DropzoneGambar from '#lib/komponen/umum/DropzoneGambar.svelte';
 	import OrnamenMegaMendung from '#lib/komponen/brand/OrnamenMegaMendung.svelte';
@@ -103,8 +103,15 @@
 	}
 
 	async function muatGambarContoh(): Promise<void> {
-		const contoh = await buatFileGambarContohCirebon(480, 320);
-		await tanganiPilihFile(contoh);
+		sedangMemuatGambar = true;
+		pesanError = null;
+		try {
+			const contoh = await muatFileFotoContohNusantara();
+			await tanganiPilihFile(contoh);
+		} catch (galat) {
+			pesanError = galat instanceof Error ? galat.message : 'Gagal memuat foto contoh.';
+			sedangMemuatGambar = false;
+		}
 	}
 
 	async function jalankanEncode(event: SubmitEvent): Promise<void> {

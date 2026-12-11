@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { hitungKapasitasGambar } from '#lib/algoritma/lsb';
 	import IkonGithub from '#lib/komponen/brand/IkonGithub.svelte';
 	import IlustrasiHeroCirebon from '#lib/komponen/brand/IlustrasiHeroCirebon.svelte';
@@ -19,7 +19,6 @@
 		KeyRound,
 		Layers,
 		Lock,
-		Shield,
 		ShieldAlert,
 		Upload
 	} from '@lucide/svelte';
@@ -82,26 +81,24 @@
 
 	<main class="flex-1">
 		<!-- 2. Hero Section & 3. CTA -->
-		<section class="relative overflow-hidden border-b border-[var(--garis-halus)]">
+		<section class="relative overflow-hidden border-b border-[var(--garis-halus)] bg-[#050C1F]">
+			<!-- Ornamen Batik Mega Mendung halus di sudut kiri bawah hero -->
+			<OrnamenMegaMendung
+				posisi="sudut"
+				kelas="absolute -bottom-4 -left-8 z-0 h-44 w-80 opacity-45"
+			/>
 			<div
-				class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8"
+				class="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:px-8"
 			>
 				<div class="space-y-6 lg:col-span-6">
-					<div
-						class="inline-flex items-center gap-2 rounded-lg border border-[var(--garis-tegas)] bg-[var(--aksen-cyan-lembut)] px-3 py-1.5 text-xs font-semibold text-[var(--aksen-cyan)]"
-					>
-						<Shield class="h-3.5 w-3.5" aria-hidden="true" />
-						<span>Open-Source Cybersecurity Toolkit · Cirebon Mega Mendung</span>
-					</div>
-
 					<h1
-						class="text-3xl leading-[1.15] font-extrabold tracking-tight text-[var(--teks-utama)] sm:text-5xl"
+						class="text-3xl leading-[1.15] font-extrabold tracking-tight text-slate-50 sm:text-5xl"
 					>
 						Steganografi Online
-						<span class="block text-[var(--aksen-cyan)]">Sembunyikan Pesan di Balik Piksel</span>
+						<span class="block text-sky-400">Sembunyikan Pesan di Balik Piksel</span>
 					</h1>
 
-					<p class="max-w-xl text-base leading-relaxed text-[var(--teks-sekunder)]">
+					<p class="max-w-xl text-base leading-relaxed text-slate-300">
 						Sisipkan dan ekstrak pesan teks tersembunyi di dalam gambar PNG menggunakan algoritma
 						LSB dengan enkripsi opsional AES-256-GCM. Seluruh proses berjalan lokal di browser Anda
 						tanpa mengunggah file ke server.
@@ -118,59 +115,60 @@
 						</a>
 						<a
 							href={resolve('/aplikasi?tab=decode')}
-							class="tombol-sekunder inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+							class="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-slate-600/70 bg-slate-900/60 px-5 py-3 text-sm font-semibold text-slate-100 transition-colors hover:border-sky-400/70 hover:bg-slate-800/80"
 						>
 							<Download class="h-4 w-4" aria-hidden="true" />
 							<span>Ekstrak dari Gambar</span>
 						</a>
 					</div>
 
-					<dl class="grid grid-cols-3 gap-4 border-t border-[var(--garis-halus)] pt-5 text-xs">
+					<dl class="grid grid-cols-3 gap-4 border-t border-slate-800 pt-5 text-xs">
 						<div>
-							<dt class="text-[var(--teks-sekunder)]">Lokasi Proses</dt>
-							<dd class="mt-0.5 font-semibold text-[var(--teks-utama)]">100% Lokal (Worker)</dd>
+							<dt class="text-slate-400">Lokasi Proses</dt>
+							<dd class="mt-0.5 font-semibold text-slate-100">100% Lokal (Worker)</dd>
 						</div>
 						<div>
-							<dt class="text-[var(--teks-sekunder)]">Format Output</dt>
-							<dd class="mt-0.5 font-semibold text-[var(--teks-utama)]">PNG Lossless</dd>
+							<dt class="text-slate-400">Format Output</dt>
+							<dd class="mt-0.5 font-semibold text-slate-100">PNG Lossless</dd>
 						</div>
 						<div>
-							<dt class="text-[var(--teks-sekunder)]">Enkripsi Opsional</dt>
-							<dd class="mt-0.5 font-semibold text-[var(--aksen-cyan)]">AES-256-GCM</dd>
+							<dt class="text-slate-400">Enkripsi Opsional</dt>
+							<dd class="mt-0.5 font-semibold text-sky-400">AES-256-GCM</dd>
 						</div>
 					</dl>
 				</div>
 
-				<!-- Karya SVG Original Nuansa Cirebon + Preview Ringkas -->
+				<!-- Komposisi Foto Nyata Gapura Heritage + Batik Mega Mendung Cirebon -->
 				<div class="lg:col-span-6">
-					<div
-						class="kartu-panel relative overflow-hidden rounded-2xl border border-[var(--garis-tegas)] bg-[#071024] p-3 sm:p-4"
-					>
-						<IlustrasiHeroCirebon kelas="w-full rounded-xl" />
-						<div
-							class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0b1736] px-4 py-2.5 text-xs text-slate-300"
-						>
-							<span>Motif: Mega Mendung &amp; Candi Bentar Cirebon</span>
-							<span class="font-mono text-sky-400">Hide. Secure. Protect.</span>
-						</div>
-					</div>
+					<IlustrasiHeroCirebon kelas="border border-sky-400/20 shadow-2xl shadow-blue-950/60" />
 				</div>
 			</div>
 		</section>
 
-		<!-- 4. Preview Aplikasi Nyata (Kalkulator Kapasitas Nyata & Pintasan Workspace) -->
+		<!-- 4. Preview Aplikasi Nyata (Foto Asli Candi Brahu & Kalkulator Kapasitas Nyata) -->
 		<section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
 			<div class="kartu-panel grid gap-8 rounded-2xl p-6 sm:p-8 lg:grid-cols-12">
 				<div class="space-y-4 lg:col-span-5">
-					<h2 class="text-2xl font-bold tracking-tight">
-						Preview Workspace dan Kalkulator Kapasitas
-					</h2>
+					<h2 class="text-2xl font-bold tracking-tight">Preview Hasil dan Kalkulator Kapasitas</h2>
+					<div
+						class="overflow-hidden rounded-xl border border-[var(--garis-halus)] bg-[var(--latar-input)] p-2.5"
+					>
+						<img
+							src={asset('images/contoh-candi-brahu.jpg')}
+							alt="Contoh gambar uji Candi Brahu untuk penyisipan pesan steganografi LSB"
+							width={960}
+							height={640}
+							class="h-40 w-full rounded-lg object-cover"
+						/>
+						<p class="mt-2 px-1 text-[11px] text-[var(--teks-sekunder)]">
+							Foto contoh bawaan: Candi Brahu (960x640 px, tersedia langsung di panel Encode).
+						</p>
+					</div>
 					<p class="text-sm leading-relaxed text-[var(--teks-sekunder)]">
-						Uji perhitungan kapasitas nyata modul LSB StegraX sebelum membuka workspace penuh.
-						Perhitungan memakai rumus 3 bit per piksel (kanal R, G, B) dikurangi header STEG 14 byte
-						dan overhead enkripsi 44 byte bila aktif.
+						Perhitungan memakai 3 bit per piksel (kanal R, G, B) dikurangi header STEG 14 byte dan
+						overhead enkripsi 44 byte bila aktif.
 					</p>
-					<div class="flex flex-wrap gap-2.5 pt-2">
+					<div class="flex flex-wrap gap-2.5">
 						<a
 							href={resolve('/aplikasi?tab=encode')}
 							class="tombol-utama inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold"

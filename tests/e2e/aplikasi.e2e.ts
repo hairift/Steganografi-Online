@@ -54,8 +54,8 @@ test.describe('StegraX Steganografi Online E2E', () => {
 		await page.goto('/aplikasi?tab=encode');
 
 		// Muat gambar contoh Cirebon lalu coba submit pesan kosong
-		await page.getByRole('button', { name: /Muat Gambar Contoh Cirebon/i }).click();
-		await expect(page.getByText('contoh-cirebon-megamendung.png')).toBeVisible();
+		await page.getByRole('button', { name: /Muat Foto Contoh/i }).click();
+		await expect(page.getByText('contoh-candi-brahu.jpg')).toBeVisible();
 
 		await page.getByRole('button', { name: /Sisipkan Pesan/i }).click();
 		await expect(page.getByRole('alert')).toContainText(/Pesan tidak boleh kosong/i);
@@ -81,8 +81,8 @@ test.describe('StegraX Steganografi Online E2E', () => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto('/aplikasi?tab=encode');
 
-		await page.getByRole('button', { name: /Muat Gambar Contoh Cirebon/i }).click();
-		await expect(page.getByText('contoh-cirebon-megamendung.png')).toBeVisible();
+		await page.getByRole('button', { name: /Muat Foto Contoh/i }).click();
+		await expect(page.getByText('contoh-candi-brahu.jpg')).toBeVisible();
 
 		const pesanRahasia = 'Pesan uji E2E StegraX Cirebon 2026: Mega Mendung 🔐';
 		const passwordBenar = 'KunciRahasia!2026';
@@ -98,7 +98,7 @@ test.describe('StegraX Steganografi Online E2E', () => {
 			page.waitForEvent('download'),
 			page.getByRole('button', { name: /Unduh PNG Lossless/i }).click()
 		]);
-		expect(unduhan.suggestedFilename()).toBe('contoh-cirebon-megamendung-stego.png');
+		expect(unduhan.suggestedFilename()).toBe('contoh-candi-brahu-stego.png');
 		const pathPngHasil = testInfo.outputPath(unduhan.suggestedFilename());
 		await unduhan.saveAs(pathPngHasil);
 		const stat = await fs.stat(pathPngHasil);

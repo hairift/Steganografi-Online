@@ -2,6 +2,15 @@
 
 Semua perubahan penting pada proyek **StegraX (Steganografi Online)** dicatat dalam berkas ini dengan mengikuti kaidah Semantic Versioning.
 
+## [1.0.1] - 2026-12-11
+
+### Diperbaiki dan Disempurnakan
+
+- Mengganti gambar contoh prosedural dengan foto heritage asli _Candi Brahu_ (`static/images/contoh-candi-brahu.jpg`, lisensi CC BY 2.0 oleh Anandajoti Bhikkhu).
+- Merancang ulang komposisi visual Hero dengan foto asli _Candi Bajang Ratu_ (`static/images/latar-gapura-bajang-ratu.jpg`, lisensi CC BY 2.0) bernuansa malam biru dan pendar cahaya bulan.
+- Memperbarui ornamen Batik Mega Mendung Cirebon pada Hero, pembatas seksi, empty state, dan sidebar menjadi lapisan kontur konsentris bertingkat dengan ujung ikalan spiral (_ukelan_).
+- Menghapus elemen dekoratif berlebih pada Hero agar tata letak lebih editorial, bersih, dan terfokus.
+
 ## [1.0.0] - 2026-12-11
 
 ### Ditambahkan

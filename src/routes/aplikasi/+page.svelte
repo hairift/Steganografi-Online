@@ -139,7 +139,10 @@
 					Semua proses berjalan di perangkat Anda. Gambar tidak pernah diunggah ke server.
 				</p>
 			</div>
-			<OrnamenMegaMendung posisi="sudut" kelas="mt-2 h-20 w-full opacity-50" />
+			<OrnamenMegaMendung
+				posisi="sudut"
+				kelas="-mx-4 -mb-4 mt-3 h-28 w-[calc(100%+2rem)] opacity-85"
+			/>
 		</div>
 	</aside>
 
