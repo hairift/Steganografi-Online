@@ -1,0 +1,176 @@
+@import 'tailwindcss';
+
+:root,
+[data-tema='gelap'] {
+	--latar-utama: #060d1f;
+	--latar-sekunder: #0b152e;
+	--latar-kartu: #0f1d3d;
+	--latar-kartu-elevasi: #13244a;
+	--latar-input: #081128;
+	--teks-utama: #f1f5f9;
+	--teks-sekunder: #94a3b8;
+	--teks-redup: #7c8da6;
+	--aksen-biru: #2563eb;
+	--aksen-biru-hover: #1d4ed8;
+	--aksen-cyan: #22d3ee;
+	--aksen-cyan-lembut: rgba(34, 211, 238, 0.12);
+	--garis-halus: rgba(148, 163, 184, 0.16);
+	--garis-tegas: rgba(56, 189, 248, 0.34);
+	--sukses-latar: rgba(16, 185, 129, 0.14);
+	--sukses-teks: #34d399;
+	--sukses-garis: rgba(52, 211, 153, 0.35);
+	--peringatan-latar: rgba(245, 158, 11, 0.14);
+	--peringatan-teks: #fbbf24;
+	--peringatan-garis: rgba(251, 191, 36, 0.35);
+	--galat-latar: rgba(239, 68, 68, 0.14);
+	--galat-teks: #f87171;
+	--galat-garis: rgba(248, 113, 113, 0.35);
+	--bayangan-kartu: 0 12px 32px -12px rgba(2, 6, 23, 0.65);
+}
+
+[data-tema='terang'] {
+	--latar-utama: #f3f6fb;
+	--latar-sekunder: #ffffff;
+	--latar-kartu: #ffffff;
+	--latar-kartu-elevasi: #f8fafc;
+	--latar-input: #f8fafc;
+	--teks-utama: #0a152e;
+	--teks-sekunder: #475569;
+	--teks-redup: #64748b;
+	--aksen-biru: #1d4ed8;
+	--aksen-biru-hover: #1e40af;
+	--aksen-cyan: #0891b2;
+	--aksen-cyan-lembut: rgba(8, 145, 178, 0.1);
+	--garis-halus: rgba(15, 23, 42, 0.12);
+	--garis-tegas: rgba(29, 78, 216, 0.3);
+	--sukses-latar: rgba(5, 150, 105, 0.1);
+	--sukses-teks: #047857;
+	--sukses-garis: rgba(5, 150, 105, 0.3);
+	--peringatan-latar: rgba(217, 119, 6, 0.1);
+	--peringatan-teks: #b45309;
+	--peringatan-garis: rgba(217, 119, 6, 0.3);
+	--galat-latar: rgba(220, 38, 38, 0.1);
+	--galat-teks: #b91c1c;
+	--galat-garis: rgba(220, 38, 38, 0.3);
+	--bayangan-kartu: 0 10px 26px -12px rgba(15, 23, 42, 0.12);
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		font-family:
+			'Plus Jakarta Sans',
+			'Segoe UI',
+			system-ui,
+			-apple-system,
+			BlinkMacSystemFont,
+			sans-serif;
+		background-color: var(--latar-utama);
+		color: var(--teks-utama);
+	}
+
+	body {
+		min-height: 100vh;
+		background-color: var(--latar-utama);
+		color: var(--teks-utama);
+		overflow-x: hidden;
+	}
+
+	code,
+	pre,
+	.font-mono {
+		font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	}
+
+	a[href],
+	button:not(:disabled),
+	summary,
+	select:not(:disabled),
+	label[for],
+	input[type='checkbox']:not(:disabled),
+	input[type='radio']:not(:disabled),
+	[role='button']:not([aria-disabled='true']),
+	[role='tab']:not([aria-disabled='true']),
+	[role='switch']:not([aria-disabled='true']) {
+		cursor: pointer;
+	}
+
+	button:disabled,
+	select:disabled,
+	input:disabled {
+		cursor: not-allowed;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--aksen-cyan);
+		outline-offset: 2px;
+	}
+}
+
+.kartu-panel {
+	background-color: var(--latar-kartu);
+	border: 1px solid var(--garis-halus);
+	box-shadow: var(--bayangan-kartu);
+}
+
+.input-bidang {
+	background-color: var(--latar-input);
+	border: 1px solid var(--garis-halus);
+	color: var(--teks-utama);
+	transition:
+		border-color 150ms ease,
+		box-shadow 150ms ease;
+}
+
+.input-bidang::placeholder {
+	color: var(--teks-redup);
+}
+
+.input-bidang:focus {
+	border-color: var(--aksen-cyan);
+	outline: none;
+	box-shadow: 0 0 0 2px var(--aksen-cyan-lembut);
+}
+
+.tombol-utama {
+	background-color: var(--aksen-biru);
+	color: #ffffff;
+	transition:
+		background-color 150ms ease,
+		transform 120ms ease;
+}
+
+.tombol-utama:hover:not(:disabled) {
+	background-color: var(--aksen-biru-hover);
+}
+
+.tombol-utama:disabled {
+	opacity: 0.55;
+}
+
+.tombol-sekunder {
+	background-color: transparent;
+	border: 1px solid var(--garis-halus);
+	color: var(--teks-utama);
+	transition:
+		border-color 150ms ease,
+		background-color 150ms ease;
+}
+
+.tombol-sekunder:hover:not(:disabled) {
+	border-color: var(--garis-tegas);
+	background-color: var(--aksen-cyan-lembut);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

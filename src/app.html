@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id" data-tema="gelap">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta
+			name="description"
+			content="StegraX (Steganografi Online) adalah toolkit steganografi gambar LSB berbasis browser dengan enkripsi AES-256-GCM opsional dan analisis piksel lokal yang mengutamakan privasi."
+		/>
+		<script>
+			try {
+				const tersimpan = localStorage.getItem('stegrax_pengaturan_v1');
+				if (tersimpan) {
+					const parsed = JSON.parse(tersimpan);
+					if (parsed && parsed.tema === 'terang') {
+						document.documentElement.dataset.tema = 'terang';
+						document.documentElement.style.colorScheme = 'light';
+					}
+				}
+			} catch {
+				// Gunakan tema gelap bawaan jika localStorage tidak dapat diakses.
+			}
+		</script>
+		%sveltekit.head%
+	</head>
+	<body class="antialiased">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>
