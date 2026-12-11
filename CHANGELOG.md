@@ -2,6 +2,14 @@
 
 Semua perubahan penting pada proyek **StegraX (Steganografi Online)** dicatat dalam berkas ini dengan mengikuti kaidah Semantic Versioning.
 
+## [1.0.2] - 2026-12-11
+
+### Diperbaiki
+
+- Memperbaiki bug tema terang (Light Mode) pada bagian Hero landing page yang sebelumnya masih memakai warna latar dan teks gelap statis sehingga tidak selaras saat pengguna beralih ke tema terang.
+- Memperbaiki bug indikator navigasi aktif di `NavbarPublik.svelte` yang sebelumnya selalu tertahan pada tautan "Beranda". Kini tautan aktif (`Beranda`, `Cara Kerja`, `Keamanan`, `Dokumentasi`, `FAQ`) berpindah otomatis saat diklik maupun saat menggulir ke masing-masing bagian melalui `IntersectionObserver` dan `hashchange`.
+- Membersihkan seluruh ornamen SVG Mega Mendung prosedural pada hero, pembatas seksi, sidebar, dan empty state, menggantinya dengan ikon struktural yang bersih serta ilustrasi Hero Cirebon Mega Mendung hasil generasi Nano Banana (`static/images/hero-cirebon-megamendung.jpg`).
+
 ## [1.0.1] - 2026-12-11
 
 ### Diperbaiki dan Disempurnakan

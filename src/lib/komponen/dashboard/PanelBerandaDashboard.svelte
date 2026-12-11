@@ -1,5 +1,4 @@
 <script lang="ts">
-	import OrnamenMegaMendung from '#lib/komponen/brand/OrnamenMegaMendung.svelte';
 	import type { TabDashboard } from '#lib/types';
 	import {
 		BarChart3,
@@ -20,10 +19,8 @@
 
 <div class="space-y-6">
 	<!-- Ringkasan Workspace -->
-	<div class="kartu-panel relative overflow-hidden rounded-2xl p-6 sm:p-8">
-		<OrnamenMegaMendung posisi="sudut" kelas="absolute -right-6 -bottom-6 h-40 w-80 opacity-60" />
-
-		<div class="relative z-10 max-w-2xl space-y-3">
+	<div class="kartu-panel rounded-2xl p-6 sm:p-8">
+		<div class="max-w-2xl space-y-3">
 			<span
 				class="inline-flex items-center gap-2 rounded-lg border border-[var(--garis-tegas)] bg-[var(--aksen-cyan-lembut)] px-3 py-1 text-xs font-semibold text-[var(--aksen-cyan)]"
 			>

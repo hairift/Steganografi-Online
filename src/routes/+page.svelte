@@ -2,8 +2,6 @@
 	import { asset, resolve } from '$app/paths';
 	import { hitungKapasitasGambar } from '#lib/algoritma/lsb';
 	import IkonGithub from '#lib/komponen/brand/IkonGithub.svelte';
-	import IlustrasiHeroCirebon from '#lib/komponen/brand/IlustrasiHeroCirebon.svelte';
-	import OrnamenMegaMendung from '#lib/komponen/brand/OrnamenMegaMendung.svelte';
 	import FooterPublik from '#lib/komponen/umum/FooterPublik.svelte';
 	import NavbarPublik from '#lib/komponen/umum/NavbarPublik.svelte';
 	import { formatUkuranByte } from '#lib/utilities/format';
@@ -80,25 +78,22 @@
 	<NavbarPublik halamanAktif="beranda" />
 
 	<main class="flex-1">
-		<!-- 2. Hero Section & 3. CTA -->
-		<section class="relative overflow-hidden border-b border-[var(--garis-halus)] bg-[#050C1F]">
-			<!-- Ornamen Batik Mega Mendung halus di sudut kiri bawah hero -->
-			<OrnamenMegaMendung
-				posisi="sudut"
-				kelas="absolute -bottom-4 -left-8 z-0 h-44 w-80 opacity-45"
-			/>
+		<!-- 2. Hero Section & 3. CTA (Mendukung penuh tema gelap dan tema terang) -->
+		<section
+			class="relative overflow-hidden border-b border-[var(--garis-halus)] bg-[var(--latar-utama)]"
+		>
 			<div
-				class="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:px-8"
+				class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:px-8"
 			>
 				<div class="space-y-6 lg:col-span-6">
 					<h1
-						class="text-3xl leading-[1.15] font-extrabold tracking-tight text-slate-50 sm:text-5xl"
+						class="text-3xl leading-[1.15] font-extrabold tracking-tight text-[var(--teks-utama)] sm:text-5xl"
 					>
 						Steganografi Online
-						<span class="block text-sky-400">Sembunyikan Pesan di Balik Piksel</span>
+						<span class="block text-[var(--aksen-cyan)]">Sembunyikan Pesan di Balik Piksel</span>
 					</h1>
 
-					<p class="max-w-xl text-base leading-relaxed text-slate-300">
+					<p class="max-w-xl text-base leading-relaxed text-[var(--teks-sekunder)]">
 						Sisipkan dan ekstrak pesan teks tersembunyi di dalam gambar PNG menggunakan algoritma
 						LSB dengan enkripsi opsional AES-256-GCM. Seluruh proses berjalan lokal di browser Anda
 						tanpa mengunggah file ke server.
@@ -115,32 +110,41 @@
 						</a>
 						<a
 							href={resolve('/aplikasi?tab=decode')}
-							class="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-slate-600/70 bg-slate-900/60 px-5 py-3 text-sm font-semibold text-slate-100 transition-colors hover:border-sky-400/70 hover:bg-slate-800/80"
+							class="tombol-sekunder inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
 						>
 							<Download class="h-4 w-4" aria-hidden="true" />
 							<span>Ekstrak dari Gambar</span>
 						</a>
 					</div>
 
-					<dl class="grid grid-cols-3 gap-4 border-t border-slate-800 pt-5 text-xs">
+					<dl class="grid grid-cols-3 gap-4 border-t border-[var(--garis-halus)] pt-5 text-xs">
 						<div>
-							<dt class="text-slate-400">Lokasi Proses</dt>
-							<dd class="mt-0.5 font-semibold text-slate-100">100% Lokal (Worker)</dd>
+							<dt class="text-[var(--teks-sekunder)]">Lokasi Proses</dt>
+							<dd class="mt-0.5 font-semibold text-[var(--teks-utama)]">100% Lokal (Worker)</dd>
 						</div>
 						<div>
-							<dt class="text-slate-400">Format Output</dt>
-							<dd class="mt-0.5 font-semibold text-slate-100">PNG Lossless</dd>
+							<dt class="text-[var(--teks-sekunder)]">Format Output</dt>
+							<dd class="mt-0.5 font-semibold text-[var(--teks-utama)]">PNG Lossless</dd>
 						</div>
 						<div>
-							<dt class="text-slate-400">Enkripsi Opsional</dt>
-							<dd class="mt-0.5 font-semibold text-sky-400">AES-256-GCM</dd>
+							<dt class="text-[var(--teks-sekunder)]">Enkripsi Opsional</dt>
+							<dd class="mt-0.5 font-semibold text-[var(--aksen-cyan)]">AES-256-GCM</dd>
 						</div>
 					</dl>
 				</div>
 
-				<!-- Komposisi Foto Nyata Gapura Heritage + Batik Mega Mendung Cirebon -->
+				<!-- Artwork Cirebon Candi Bentar & Batik Mega Mendung (Nano Banana) -->
 				<div class="lg:col-span-6">
-					<IlustrasiHeroCirebon kelas="border border-sky-400/20 shadow-2xl shadow-blue-950/60" />
+					<div class="kartu-panel overflow-hidden rounded-2xl p-2">
+						<img
+							src={asset('images/hero-cirebon-megamendung.jpg')}
+							alt="Ilustrasi gapura heritage Cirebon dengan sinar bulan malam dan ornamen Batik Mega Mendung"
+							width={1408}
+							height={792}
+							fetchpriority="high"
+							class="aspect-video w-full rounded-xl object-cover"
+						/>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -253,86 +257,87 @@
 			</div>
 		</section>
 
-		<OrnamenMegaMendung posisi="pembatas" />
-
 		<!-- 5. Penjelasan Steganografi & 6. Cara Kerja Encode dan Decode -->
-		<section id="cara-kerja" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-			<div class="grid gap-10 lg:grid-cols-12">
-				<div class="space-y-4 lg:col-span-5">
-					<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
-						Apa Itu Steganografi Gambar dan Bagaimana Cara Kerjanya?
-					</h2>
-					<p class="text-sm leading-relaxed text-[var(--teks-sekunder)]">
-						Berbeda dengan kriptografi yang mengacak pesan menjadi teks sandi yang mencolok,
-						steganografi menyembunyikan pesan di dalam media pembawa seperti citra digital agar
-						keberadaannya tidak langsung terlihat oleh mata manusia.
-					</p>
-					<p class="text-sm leading-relaxed text-[var(--teks-sekunder)]">
-						StegraX menggabungkan keduanya secara terpisah: payload dapat dienkripsi terlebih dahulu
-						dengan AES-256-GCM, lalu bitnya disisipkan ke bit terendah (Least Significant Bit)
-						masing-masing kanal Merah, Hijau, dan Biru.
-					</p>
-				</div>
-
-				<div class="space-y-4 lg:col-span-7">
-					<div class="kartu-panel flex gap-4 rounded-2xl p-5">
-						<div
-							class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--aksen-cyan-lembut)] font-mono text-sm font-bold text-[var(--aksen-cyan)]"
-						>
-							01
-						</div>
-						<div>
-							<h3 class="text-sm font-bold">Validasi Biner dan Pembacaan Piksel</h3>
-							<p class="mt-1 text-xs leading-relaxed text-[var(--teks-sekunder)]">
-								File gambar diperiksa magic bytes-nya (PNG, JPEG, WebP) serta batas resolusi untuk
-								mencegah alokasi memori berlebih, lalu diekstrak menjadi buffer RGBA di Web Worker.
-							</p>
-						</div>
+		<section id="cara-kerja" class="scroll-mt-20 border-t border-[var(--garis-halus)]">
+			<div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+				<div class="grid gap-10 lg:grid-cols-12">
+					<div class="space-y-4 lg:col-span-5">
+						<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
+							Apa Itu Steganografi Gambar dan Bagaimana Cara Kerjanya?
+						</h2>
+						<p class="text-sm leading-relaxed text-[var(--teks-sekunder)]">
+							Berbeda dengan kriptografi yang mengacak pesan menjadi teks sandi yang mencolok,
+							steganografi menyembunyikan pesan di dalam media pembawa seperti citra digital agar
+							keberadaannya tidak langsung terlihat oleh mata manusia.
+						</p>
+						<p class="text-sm leading-relaxed text-[var(--teks-sekunder)]">
+							StegraX menggabungkan keduanya secara terpisah: payload dapat dienkripsi terlebih
+							dahulu dengan AES-256-GCM, lalu bitnya disisipkan ke bit terendah (Least Significant
+							Bit) masing-masing kanal Merah, Hijau, dan Biru.
+						</p>
 					</div>
 
-					<div class="kartu-panel flex gap-4 rounded-2xl p-5">
-						<div
-							class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--aksen-cyan-lembut)] font-mono text-sm font-bold text-[var(--aksen-cyan)]"
-						>
-							02
+					<div class="space-y-4 lg:col-span-7">
+						<div class="kartu-panel flex gap-4 rounded-2xl p-5">
+							<div
+								class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--aksen-cyan-lembut)] font-mono text-sm font-bold text-[var(--aksen-cyan)]"
+							>
+								01
+							</div>
+							<div>
+								<h3 class="text-sm font-bold">Validasi Biner dan Pembacaan Piksel</h3>
+								<p class="mt-1 text-xs leading-relaxed text-[var(--teks-sekunder)]">
+									File gambar diperiksa magic bytes-nya (PNG, JPEG, WebP) serta batas resolusi untuk
+									mencegah alokasi memori berlebih, lalu diekstrak menjadi buffer RGBA di Web
+									Worker.
+								</p>
+							</div>
 						</div>
-						<div>
-							<h3 class="text-sm font-bold">Enkripsi Opsional AES-256-GCM dan Framing STEG</h3>
-							<p class="mt-1 text-xs leading-relaxed text-[var(--teks-sekunder)]">
-								Bila password diisi, Web Crypto API menurunkan kunci lewat PBKDF2-SHA256 (310.000
-								iterasi) dengan salt dan IV acak. Hasilnya dibungkus header STEG, panjang payload,
-								dan checksum CRC-32.
-							</p>
-						</div>
-					</div>
 
-					<div class="kartu-panel flex gap-4 rounded-2xl p-5">
-						<div
-							class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--aksen-cyan-lembut)] font-mono text-sm font-bold text-[var(--aksen-cyan)]"
-						>
-							03
+						<div class="kartu-panel flex gap-4 rounded-2xl p-5">
+							<div
+								class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--aksen-cyan-lembut)] font-mono text-sm font-bold text-[var(--aksen-cyan)]"
+							>
+								02
+							</div>
+							<div>
+								<h3 class="text-sm font-bold">Enkripsi Opsional AES-256-GCM dan Framing STEG</h3>
+								<p class="mt-1 text-xs leading-relaxed text-[var(--teks-sekunder)]">
+									Bila password diisi, Web Crypto API menurunkan kunci lewat PBKDF2-SHA256 (310.000
+									iterasi) dengan salt dan IV acak. Hasilnya dibungkus header STEG, panjang payload,
+									dan checksum CRC-32.
+								</p>
+							</div>
 						</div>
-						<div>
-							<h3 class="text-sm font-bold">Penyisipan LSB (RGB) dan Penulisan PNG Lossless</h3>
-							<p class="mt-1 text-xs leading-relaxed text-[var(--teks-sekunder)]">
-								Setiap piksel menampung 3 bit pesan pada kanal R, G, dan B tanpa menyentuh kanal
-								Alpha. Gambar lalu dikodekan ke PNG lossless secara langsung agar bit tetap utuh.
-							</p>
-						</div>
-					</div>
 
-					<div class="kartu-panel flex gap-4 rounded-2xl p-5">
-						<div
-							class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--aksen-cyan-lembut)] font-mono text-sm font-bold text-[var(--aksen-cyan)]"
-						>
-							04
+						<div class="kartu-panel flex gap-4 rounded-2xl p-5">
+							<div
+								class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--aksen-cyan-lembut)] font-mono text-sm font-bold text-[var(--aksen-cyan)]"
+							>
+								03
+							</div>
+							<div>
+								<h3 class="text-sm font-bold">Penyisipan LSB (RGB) dan Penulisan PNG Lossless</h3>
+								<p class="mt-1 text-xs leading-relaxed text-[var(--teks-sekunder)]">
+									Setiap piksel menampung 3 bit pesan pada kanal R, G, dan B tanpa menyentuh kanal
+									Alpha. Gambar lalu dikodekan ke PNG lossless secara langsung agar bit tetap utuh.
+								</p>
+							</div>
 						</div>
-						<div>
-							<h3 class="text-sm font-bold">Ekstraksi Terverifikasi pada Sisi Decode</h3>
-							<p class="mt-1 text-xs leading-relaxed text-[var(--teks-sekunder)]">
-								Decoder membaca 14 byte header, mencocokkan magic "STEG" dan checksum CRC-32, lalu
-								meminta password jika bendera enkripsi aktif sebelum memulihkan teks asli.
-							</p>
+
+						<div class="kartu-panel flex gap-4 rounded-2xl p-5">
+							<div
+								class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--aksen-cyan-lembut)] font-mono text-sm font-bold text-[var(--aksen-cyan)]"
+							>
+								04
+							</div>
+							<div>
+								<h3 class="text-sm font-bold">Ekstraksi Terverifikasi pada Sisi Decode</h3>
+								<p class="mt-1 text-xs leading-relaxed text-[var(--teks-sekunder)]">
+									Decoder membaca 14 byte header, mencocokkan magic "STEG" dan checksum CRC-32, lalu
+									meminta password jika bendera enkripsi aktif sebelum memulihkan teks asli.
+								</p>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -420,7 +425,7 @@
 		</section>
 
 		<!-- 8. Keamanan & Privasi + 9. Perbandingan Lokal vs Server-Side -->
-		<section id="keamanan" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+		<section id="keamanan" class="mx-auto max-w-7xl scroll-mt-20 px-4 py-14 sm:px-6 lg:px-8">
 			<div class="grid gap-10 lg:grid-cols-12">
 				<div class="space-y-5 lg:col-span-5">
 					<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
@@ -555,80 +560,80 @@
 			</div>
 		</section>
 
-		<OrnamenMegaMendung posisi="pembatas" />
-
 		<!-- 11. FAQ & 12. Dokumentasi / 13. GitHub -->
-		<section id="faq" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-			<div class="grid gap-10 lg:grid-cols-12">
-				<div class="space-y-4 lg:col-span-7">
-					<h2 class="text-2xl font-bold tracking-tight">Pertanyaan yang Sering Diajukan</h2>
-					<div class="space-y-3">
-						{#each DAFTAR_FAQ as item, indeks (item.tanya)}
-							<div class="kartu-panel overflow-hidden rounded-xl">
-								<button
-									type="button"
-									onclick={() => toggleFaq(indeks)}
-									aria-expanded={faqTerbuka === indeks}
-									class="flex min-h-[48px] w-full items-center justify-between gap-4 px-5 py-3.5 text-left text-sm font-semibold text-[var(--teks-utama)]"
-								>
-									<span>{item.tanya}</span>
-									<ChevronDown
-										class={`h-4 w-4 shrink-0 text-[var(--aksen-cyan)] transition-transform ${
-											faqTerbuka === indeks ? 'rotate-180' : ''
-										}`}
-										aria-hidden="true"
-									/>
-								</button>
-								{#if faqTerbuka === indeks}
-									<div
-										class="border-t border-[var(--garis-halus)] px-5 py-3.5 text-xs leading-relaxed text-[var(--teks-sekunder)]"
+		<section id="faq" class="scroll-mt-20 border-t border-[var(--garis-halus)]">
+			<div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+				<div class="grid gap-10 lg:grid-cols-12">
+					<div class="space-y-4 lg:col-span-7">
+						<h2 class="text-2xl font-bold tracking-tight">Pertanyaan yang Sering Diajukan</h2>
+						<div class="space-y-3">
+							{#each DAFTAR_FAQ as item, indeks (item.tanya)}
+								<div class="kartu-panel overflow-hidden rounded-xl">
+									<button
+										type="button"
+										onclick={() => toggleFaq(indeks)}
+										aria-expanded={faqTerbuka === indeks}
+										class="flex min-h-[48px] w-full items-center justify-between gap-4 px-5 py-3.5 text-left text-sm font-semibold text-[var(--teks-utama)]"
 									>
-										{item.jawab}
-									</div>
-								{/if}
+										<span>{item.tanya}</span>
+										<ChevronDown
+											class={`h-4 w-4 shrink-0 text-[var(--aksen-cyan)] transition-transform ${
+												faqTerbuka === indeks ? 'rotate-180' : ''
+											}`}
+											aria-hidden="true"
+										/>
+									</button>
+									{#if faqTerbuka === indeks}
+										<div
+											class="border-t border-[var(--garis-halus)] px-5 py-3.5 text-xs leading-relaxed text-[var(--teks-sekunder)]"
+										>
+											{item.jawab}
+										</div>
+									{/if}
+								</div>
+							{/each}
+						</div>
+					</div>
+
+					<div class="space-y-5 lg:col-span-5">
+						<div class="kartu-panel space-y-4 rounded-2xl p-6">
+							<div class="flex items-center gap-2 text-sm font-bold text-[var(--aksen-cyan)]">
+								<BookOpen class="h-4 w-4" aria-hidden="true" />
+								<span>Dokumentasi dan Kode Sumber Terbuka</span>
 							</div>
-						{/each}
-					</div>
-				</div>
-
-				<div class="space-y-5 lg:col-span-5">
-					<div class="kartu-panel space-y-4 rounded-2xl p-6">
-						<div class="flex items-center gap-2 text-sm font-bold text-[var(--aksen-cyan)]">
-							<BookOpen class="h-4 w-4" aria-hidden="true" />
-							<span>Dokumentasi dan Kode Sumber Terbuka</span>
+							<p class="text-xs leading-relaxed text-[var(--teks-sekunder)]">
+								Pelajari detail format biner STEG v1, struktur Web Worker, parameter PBKDF2-AES-GCM,
+								serta panduan pengembangan dan pengujian di repositori resmi GitHub.
+							</p>
+							<div class="flex flex-col gap-2.5">
+								<a
+									href={resolve('/dokumentasi')}
+									class="tombol-utama inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
+								>
+									<Cpu class="h-4 w-4" aria-hidden="true" />
+									<span>Baca Dokumentasi Teknis</span>
+								</a>
+								<a
+									href="https://github.com/hairift/Steganografi-Online"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="tombol-sekunder inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
+								>
+									<IkonGithub kelas="h-4 w-4" />
+									<span>Lihat Repositori di GitHub</span>
+								</a>
+							</div>
 						</div>
-						<p class="text-xs leading-relaxed text-[var(--teks-sekunder)]">
-							Pelajari detail format biner STEG v1, struktur Web Worker, parameter PBKDF2-AES-GCM,
-							serta panduan pengembangan dan pengujian di repositori resmi GitHub.
-						</p>
-						<div class="flex flex-col gap-2.5">
-							<a
-								href={resolve('/dokumentasi')}
-								class="tombol-utama inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
-							>
-								<Cpu class="h-4 w-4" aria-hidden="true" />
-								<span>Baca Dokumentasi Teknis</span>
-							</a>
-							<a
-								href="https://github.com/hairift/Steganografi-Online"
-								target="_blank"
-								rel="noopener noreferrer"
-								class="tombol-sekunder inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
-							>
-								<IkonGithub kelas="h-4 w-4" />
-								<span>Lihat Repositori di GitHub</span>
-							</a>
-						</div>
-					</div>
 
-					<div
-						class="kartu-panel flex items-start gap-3 rounded-2xl p-5 text-xs text-[var(--teks-sekunder)]"
-					>
-						<Lock class="mt-0.5 h-4 w-4 shrink-0 text-[var(--aksen-cyan)]" aria-hidden="true" />
-						<p>
-							Siap mencoba langsung? Buka workspace lengkap untuk menyisipkan, mengekstrak, dan
-							menganalisis gambar secara lokal.
-						</p>
+						<div
+							class="kartu-panel flex items-start gap-3 rounded-2xl p-5 text-xs text-[var(--teks-sekunder)]"
+						>
+							<Lock class="mt-0.5 h-4 w-4 shrink-0 text-[var(--aksen-cyan)]" aria-hidden="true" />
+							<p>
+								Siap mencoba langsung? Buka workspace lengkap untuk menyisipkan, mengekstrak, dan
+								menganalisis gambar secara lokal.
+							</p>
+						</div>
 					</div>
 				</div>
 			</div>

@@ -9,7 +9,7 @@ export default defineConfig({
 		headless: true
 	},
 	webServer: {
-		command: 'npm run build && npm run preview -- --port 4173',
+		command: 'npm run build && npm run preview -- --port 4173 --bypass-lock',
 		port: 4173,
 		timeout: 120_000,
 		reuseExistingServer: true

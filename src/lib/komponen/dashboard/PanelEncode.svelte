@@ -4,7 +4,6 @@
 	import { muatFileFotoContohNusantara } from '#lib/gambar/gambarContoh';
 	import { bacaFileGambarKeRgba, type DataGambarTerbaca } from '#lib/gambar/muatGambar';
 	import DropzoneGambar from '#lib/komponen/umum/DropzoneGambar.svelte';
-	import OrnamenMegaMendung from '#lib/komponen/brand/OrnamenMegaMendung.svelte';
 	import { stateAplikasi } from '#lib/state/aplikasiState.svelte';
 	import type { HasilEncodeLengkap, TabDashboard } from '#lib/types';
 	import { formatDurasiMs, formatUkuranByte, hitungUkuranUtf8 } from '#lib/utilities/format';
@@ -16,6 +15,7 @@
 		Download,
 		Eye,
 		EyeOff,
+		ImagePlus,
 		Lock,
 		RefreshCw,
 		ShieldCheck,
@@ -551,7 +551,11 @@
 				<div
 					class="flex min-h-[340px] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--garis-halus)] bg-[var(--latar-input)] px-6 py-10 text-center"
 				>
-					<OrnamenMegaMendung posisi="kosong" kelas="mb-3" />
+					<div
+						class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--garis-halus)] bg-[var(--latar-kartu)] text-[var(--aksen-cyan)]"
+					>
+						<ImagePlus class="h-6 w-6" aria-hidden="true" />
+					</div>
 					<p class="text-sm font-semibold text-[var(--teks-utama)]">
 						Belum ada gambar hasil penyisipan
 					</p>

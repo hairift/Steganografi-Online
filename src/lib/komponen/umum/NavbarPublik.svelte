@@ -1,9 +1,12 @@
 <script lang="ts">
+	import { browser } from '$app/env';
 	import { resolve } from '$app/paths';
 	import { stateAplikasi } from '#lib/state/aplikasiState.svelte';
 	import IkonGithub from '#lib/komponen/brand/IkonGithub.svelte';
 	import LogoStegrax from '#lib/komponen/brand/LogoStegrax.svelte';
 	import { BookOpen, Menu, Moon, Shield, Sun, X } from '@lucide/svelte';
+
+	type SeksiBeranda = 'beranda' | 'cara-kerja' | 'keamanan' | 'faq';
 
 	interface Props {
 		halamanAktif?: 'beranda' | 'dokumentasi';
@@ -11,9 +14,73 @@
 
 	let { halamanAktif = 'beranda' }: Props = $props();
 	let menuMobileTerbuka = $state(false);
+	let seksiAktif = $state<SeksiBeranda>('beranda');
+
+	function parseHashKeSeksi(hash: string): SeksiBeranda {
+		if (hash === '#cara-kerja') return 'cara-kerja';
+		if (hash === '#keamanan') return 'keamanan';
+		if (hash === '#faq') return 'faq';
+		return 'beranda';
+	}
+
+	$effect(() => {
+		if (!browser || halamanAktif !== 'beranda') return;
+
+		seksiAktif = parseHashKeSeksi(window.location.hash);
+
+		const tanganiHash = () => {
+			seksiAktif = parseHashKeSeksi(window.location.hash);
+		};
+
+		const tanganiScroll = () => {
+			if (window.scrollY < 180 && !window.location.hash) {
+				seksiAktif = 'beranda';
+			}
+		};
+
+		const pengamat = new IntersectionObserver(
+			(entriDaftar) => {
+				if (window.scrollY < 180) {
+					seksiAktif = 'beranda';
+					return;
+				}
+				for (const entri of entriDaftar) {
+					if (entri.isIntersecting) {
+						seksiAktif = parseHashKeSeksi(`#${entri.target.id}`);
+					}
+				}
+			},
+			{ rootMargin: '-35% 0px -50% 0px', threshold: 0.05 }
+		);
+
+		for (const idSeksi of ['cara-kerja', 'keamanan', 'faq']) {
+			const elemen = document.getElementById(idSeksi);
+			if (elemen) pengamat.observe(elemen);
+		}
+
+		window.addEventListener('hashchange', tanganiHash);
+		window.addEventListener('scroll', tanganiScroll, { passive: true });
+
+		return () => {
+			pengamat.disconnect();
+			window.removeEventListener('hashchange', tanganiHash);
+			window.removeEventListener('scroll', tanganiScroll);
+		};
+	});
+
+	function pilihSeksi(seksi: SeksiBeranda): void {
+		seksiAktif = seksi;
+		menuMobileTerbuka = false;
+	}
 
 	function tutupMenuMobile(): void {
 		menuMobileTerbuka = false;
+	}
+
+	function kelasNav(aktif: boolean): string {
+		return aktif
+			? 'bg-[var(--aksen-cyan-lembut)] text-[var(--aksen-cyan)]'
+			: 'text-[var(--teks-sekunder)] hover:text-[var(--teks-utama)]';
 	}
 </script>
 
@@ -23,6 +90,7 @@
 	<div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 		<a
 			href={resolve('/')}
+			onclick={() => pilihSeksi('beranda')}
 			class="flex items-center rounded-lg py-1 focus-visible:outline-offset-4"
 			aria-label="Beranda StegraX Steganografi Online"
 		>
@@ -32,40 +100,56 @@
 		<nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
 			<a
 				href={resolve('/')}
-				class={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
-					halamanAktif === 'beranda'
-						? 'bg-[var(--aksen-cyan-lembut)] text-[var(--aksen-cyan)]'
-						: 'text-[var(--teks-sekunder)] hover:text-[var(--teks-utama)]'
-				}`}
+				onclick={() => pilihSeksi('beranda')}
+				aria-current={halamanAktif === 'beranda' && seksiAktif === 'beranda' ? 'page' : undefined}
+				class={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${kelasNav(
+					halamanAktif === 'beranda' && seksiAktif === 'beranda'
+				)}`}
 			>
 				Beranda
 			</a>
 			<a
 				href={resolve('/#cara-kerja')}
-				class="rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--teks-sekunder)] transition-colors hover:text-[var(--teks-utama)]"
+				onclick={() => pilihSeksi('cara-kerja')}
+				aria-current={halamanAktif === 'beranda' && seksiAktif === 'cara-kerja'
+					? 'location'
+					: undefined}
+				class={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${kelasNav(
+					halamanAktif === 'beranda' && seksiAktif === 'cara-kerja'
+				)}`}
 			>
 				Cara Kerja
 			</a>
 			<a
 				href={resolve('/#keamanan')}
-				class="rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--teks-sekunder)] transition-colors hover:text-[var(--teks-utama)]"
+				onclick={() => pilihSeksi('keamanan')}
+				aria-current={halamanAktif === 'beranda' && seksiAktif === 'keamanan'
+					? 'location'
+					: undefined}
+				class={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${kelasNav(
+					halamanAktif === 'beranda' && seksiAktif === 'keamanan'
+				)}`}
 			>
 				Keamanan
 			</a>
 			<a
 				href={resolve('/dokumentasi')}
-				class={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+				onclick={tutupMenuMobile}
+				aria-current={halamanAktif === 'dokumentasi' ? 'page' : undefined}
+				class={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${kelasNav(
 					halamanAktif === 'dokumentasi'
-						? 'bg-[var(--aksen-cyan-lembut)] text-[var(--aksen-cyan)]'
-						: 'text-[var(--teks-sekunder)] hover:text-[var(--teks-utama)]'
-				}`}
+				)}`}
 			>
 				<BookOpen class="h-4 w-4" aria-hidden="true" />
 				Dokumentasi
 			</a>
 			<a
 				href={resolve('/#faq')}
-				class="rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--teks-sekunder)] transition-colors hover:text-[var(--teks-utama)]"
+				onclick={() => pilihSeksi('faq')}
+				aria-current={halamanAktif === 'beranda' && seksiAktif === 'faq' ? 'location' : undefined}
+				class={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${kelasNav(
+					halamanAktif === 'beranda' && seksiAktif === 'faq'
+				)}`}
 			>
 				FAQ
 			</a>
@@ -130,36 +214,46 @@
 			<nav class="flex flex-col gap-1.5" aria-label="Navigasi mobile">
 				<a
 					href={resolve('/')}
-					onclick={tutupMenuMobile}
-					class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--teks-utama)] hover:bg-[var(--aksen-cyan-lembut)]"
+					onclick={() => pilihSeksi('beranda')}
+					class={`rounded-lg px-3 py-2.5 text-sm font-medium ${kelasNav(
+						halamanAktif === 'beranda' && seksiAktif === 'beranda'
+					)}`}
 				>
 					Beranda
 				</a>
 				<a
 					href={resolve('/#cara-kerja')}
-					onclick={tutupMenuMobile}
-					class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--teks-sekunder)] hover:bg-[var(--aksen-cyan-lembut)]"
+					onclick={() => pilihSeksi('cara-kerja')}
+					class={`rounded-lg px-3 py-2.5 text-sm font-medium ${kelasNav(
+						halamanAktif === 'beranda' && seksiAktif === 'cara-kerja'
+					)}`}
 				>
 					Cara Kerja Encode dan Decode
 				</a>
 				<a
 					href={resolve('/#keamanan')}
-					onclick={tutupMenuMobile}
-					class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--teks-sekunder)] hover:bg-[var(--aksen-cyan-lembut)]"
+					onclick={() => pilihSeksi('keamanan')}
+					class={`rounded-lg px-3 py-2.5 text-sm font-medium ${kelasNav(
+						halamanAktif === 'beranda' && seksiAktif === 'keamanan'
+					)}`}
 				>
 					Keamanan dan Privasi
 				</a>
 				<a
 					href={resolve('/dokumentasi')}
 					onclick={tutupMenuMobile}
-					class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--teks-sekunder)] hover:bg-[var(--aksen-cyan-lembut)]"
+					class={`rounded-lg px-3 py-2.5 text-sm font-medium ${kelasNav(
+						halamanAktif === 'dokumentasi'
+					)}`}
 				>
 					Dokumentasi Lengkap
 				</a>
 				<a
 					href={resolve('/#faq')}
-					onclick={tutupMenuMobile}
-					class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--teks-sekunder)] hover:bg-[var(--aksen-cyan-lembut)]"
+					onclick={() => pilihSeksi('faq')}
+					class={`rounded-lg px-3 py-2.5 text-sm font-medium ${kelasNav(
+						halamanAktif === 'beranda' && seksiAktif === 'faq'
+					)}`}
 				>
 					FAQ
 				</a>

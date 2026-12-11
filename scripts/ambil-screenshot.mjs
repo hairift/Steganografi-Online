@@ -23,17 +23,20 @@ async function tungguServerSiap(url, maksPercobaan = 30) {
 async function jalankan() {
 	await fs.mkdir(DIR_SCREENSHOT, { recursive: true });
 
-	const prosesPreview = spawn('npx', ['vite', 'preview', '--port', String(PORT_PREVIEW)], {
-		stdio: 'ignore',
-		shell: process.platform === 'win32'
-	});
+	const prosesPreview = spawn(
+		process.execPath,
+		['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT_PREVIEW), '--bypass-lock'],
+		{
+			stdio: 'ignore'
+		}
+	);
 
 	try {
 		await tungguServerSiap(BASE_URL);
 		const browser = await chromium.launch({ headless: true });
 
 		try {
-			// 1. Landing page desktop
+			// 1. Landing page desktop (tema gelap + tema terang untuk verifikasi kedua mode)
 			const ctxDesktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 			const page = await ctxDesktop.newPage();
 			await page.goto(BASE_URL, { waitUntil: 'networkidle' });
@@ -41,6 +44,13 @@ async function jalankan() {
 				path: path.join(DIR_SCREENSHOT, 'landing-desktop.png'),
 				fullPage: false
 			});
+
+			await page.getByRole('button', { name: /Aktifkan tema terang/i }).click();
+			await page.screenshot({
+				path: path.join(DIR_SCREENSHOT, 'landing-light.png'),
+				fullPage: false
+			});
+			await page.getByRole('button', { name: /Aktifkan tema gelap/i }).click();
 
 			// 2. Dokumentasi
 			await page.goto(`${BASE_URL}/dokumentasi`, { waitUntil: 'networkidle' });

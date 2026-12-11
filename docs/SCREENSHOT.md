@@ -6,9 +6,10 @@ Seluruh gambar di bawah ini diambil langsung dari aplikasi StegraX yang berjalan
 
 | Nama Berkas                                    | Tampilan                                                                                                           |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `docs/assets/screenshots/landing-desktop.png`  | Halaman utama publik pada viewport desktop (1440x900) menampilkan hero Cirebon Mega Mendung dan CTA                |
+| `docs/assets/screenshots/landing-desktop.png`  | Halaman utama publik pada viewport desktop (1440x900, tema gelap) menampilkan hero Cirebon Mega Mendung dan CTA    |
+| `docs/assets/screenshots/landing-light.png`    | Halaman utama publik pada viewport desktop (1440x900, tema terang) memverifikasi konsistensi Light Mode            |
 | `docs/assets/screenshots/landing-mobile.png`   | Halaman utama publik pada viewport mobile (390x844)                                                                |
-| `docs/assets/screenshots/dashboard-encode.png` | Panel Encode sebelum proses penyisipan dengan gambar contoh Cirebon dimuat                                         |
+| `docs/assets/screenshots/dashboard-encode.png` | Panel Encode sebelum proses penyisipan dengan foto contoh Candi Brahu dimuat                                       |
 | `docs/assets/screenshots/hasil-encode.png`     | Hasil encode nyata menampilkan preview berdampingan, metrik bit berubah, durasi, dan status AES-256-GCM            |
 | `docs/assets/screenshots/dashboard-decode.png` | Panel Decode nyata setelah verifikasi CRC-32 dan dekripsi AES-256-GCM berhasil                                     |
 | `docs/assets/screenshots/analisis-gambar.png`  | Panel Analisis Gambar nyata dengan grafik histogram RGB, bit plane LSB, nilai PSNR, dan peta perubahan piksel cyan |

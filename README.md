@@ -138,7 +138,7 @@ Kontribusi sangat terbuka. Silakan baca [CONTRIBUTING.md](CONTRIBUTING.md) dan [
 
 ## Lisensi dan Aset
 
-Proyek ini dirilis di bawah lisensi [MIT](LICENSE). Seluruh logo SVG dan ornamen Mega Mendung dibuat secara original di dalam repositori ini. Foto contoh heritage Indonesia (_Candi Brahu_ dan _Candi Bajang Ratu_) bersumber dari Wikimedia Commons oleh Anandajoti Bhikkhu di bawah lisensi [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+Proyek ini dirilis di bawah lisensi [MIT](LICENSE). Seluruh logo SVG dibuat secara original di dalam repositori ini, ilustrasi hero Cirebon Mega Mendung dihasilkan secara khusus untuk proyek ini, dan foto contoh nyata (_Candi Brahu_) bersumber dari Wikimedia Commons oleh Anandajoti Bhikkhu di bawah lisensi [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 
 ## Tautan Repositori dan Rilis
 

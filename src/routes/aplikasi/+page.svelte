@@ -4,7 +4,6 @@
 	import { page } from '$app/state';
 	import IkonGithub from '#lib/komponen/brand/IkonGithub.svelte';
 	import LogoStegrax from '#lib/komponen/brand/LogoStegrax.svelte';
-	import OrnamenMegaMendung from '#lib/komponen/brand/OrnamenMegaMendung.svelte';
 	import PanelAnalisis from '#lib/komponen/dashboard/PanelAnalisis.svelte';
 	import PanelBerandaDashboard from '#lib/komponen/dashboard/PanelBerandaDashboard.svelte';
 	import PanelDecode from '#lib/komponen/dashboard/PanelDecode.svelte';
@@ -125,9 +124,9 @@
 			</nav>
 		</div>
 
-		<div class="relative overflow-hidden p-4">
+		<div class="p-4">
 			<div
-				class="relative z-10 rounded-xl border border-[var(--garis-halus)] bg-[var(--latar-kartu)] p-4 text-center"
+				class="rounded-xl border border-[var(--garis-halus)] bg-[var(--latar-kartu)] p-4 text-center"
 			>
 				<div
 					class="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--aksen-cyan-lembut)] text-[var(--aksen-cyan)]"
@@ -139,10 +138,6 @@
 					Semua proses berjalan di perangkat Anda. Gambar tidak pernah diunggah ke server.
 				</p>
 			</div>
-			<OrnamenMegaMendung
-				posisi="sudut"
-				kelas="-mx-4 -mb-4 mt-3 h-28 w-[calc(100%+2rem)] opacity-85"
-			/>
 		</div>
 	</aside>
 

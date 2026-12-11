@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import OrnamenMegaMendung from '#lib/komponen/brand/OrnamenMegaMendung.svelte';
 	import FooterPublik from '#lib/komponen/umum/FooterPublik.svelte';
 	import NavbarPublik from '#lib/komponen/umum/NavbarPublik.svelte';
 	import { AlertTriangle, BookOpen, Cpu, Lock, Shield } from '@lucide/svelte';
@@ -64,8 +63,6 @@
 				</div>
 			</div>
 		</section>
-
-		<OrnamenMegaMendung posisi="pembatas" />
 
 		<section class="kartu-panel space-y-4 rounded-2xl p-6">
 			<h2 class="flex items-center gap-2 text-xl font-bold">

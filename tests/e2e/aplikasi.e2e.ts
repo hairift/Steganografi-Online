@@ -17,13 +17,38 @@ test.describe('StegraX Steganografi Online E2E', () => {
 		await page.goto('/');
 		await expect(page.locator('h1')).toContainText('Steganografi Online');
 
-		// Uji toggle tema gelap <-> terang
+		// Uji toggle tema gelap <-> terang termasuk Hero section beradaptasi ke Light Mode
 		const temaAwal = await page.locator('html').getAttribute('data-tema');
 		expect(temaAwal).toBe('gelap');
+		const latarHeroGelap = await page
+			.locator('main > section')
+			.first()
+			.evaluate((el) => getComputedStyle(el).backgroundColor);
+
 		await page.getByRole('button', { name: /Aktifkan tema terang/i }).click();
 		await expect(page.locator('html')).toHaveAttribute('data-tema', 'terang');
+		const latarHeroTerang = await page
+			.locator('main > section')
+			.first()
+			.evaluate((el) => getComputedStyle(el).backgroundColor);
+		expect(latarHeroTerang).not.toBe(latarHeroGelap);
+
 		await page.getByRole('button', { name: /Aktifkan tema gelap/i }).click();
 		await expect(page.locator('html')).toHaveAttribute('data-tema', 'gelap');
+
+		// Uji status aktif navbar berpindah saat klik Cara Kerja (tidak nyangkut di Beranda)
+		const navBeranda = page.getByRole('navigation', { name: 'Navigasi utama' }).getByRole('link', {
+			name: 'Beranda'
+		});
+		const navCaraKerja = page
+			.getByRole('navigation', { name: 'Navigasi utama' })
+			.getByRole('link', { name: 'Cara Kerja' });
+		await expect(navBeranda).toHaveAttribute('aria-current', 'page');
+		await navCaraKerja.click();
+		await expect(navCaraKerja).toHaveAttribute('aria-current', 'location');
+		await expect(navBeranda).not.toHaveAttribute('aria-current', 'page');
+		await navBeranda.click();
+		await expect(navBeranda).toHaveAttribute('aria-current', 'page');
 
 		// Uji FAQ accordion lewat keyboard
 		const tombolFaqKedua = page.getByRole('button', {

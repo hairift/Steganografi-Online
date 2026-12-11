@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { bacaFileGambarKeRgba, type DataGambarTerbaca } from '#lib/gambar/muatGambar';
-	import OrnamenMegaMendung from '#lib/komponen/brand/OrnamenMegaMendung.svelte';
 	import DropzoneGambar from '#lib/komponen/umum/DropzoneGambar.svelte';
 	import { stateAplikasi } from '#lib/state/aplikasiState.svelte';
 	import type { HasilDecodeLengkap } from '#lib/types';
@@ -368,7 +367,11 @@
 				<div
 					class="flex min-h-[280px] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--garis-halus)] bg-[var(--latar-input)] px-6 py-10 text-center"
 				>
-					<OrnamenMegaMendung posisi="kosong" kelas="mb-3" />
+					<div
+						class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--garis-halus)] bg-[var(--latar-kartu)] text-[var(--teks-sekunder)]"
+					>
+						<FileSearch class="h-6 w-6" aria-hidden="true" />
+					</div>
 					<p class="text-sm font-bold text-[var(--teks-utama)]">Pesan Tidak Ditemukan</p>
 					<p class="mt-1.5 max-w-md text-xs leading-relaxed text-[var(--teks-sekunder)]">
 						{hasilDecode.alasan}
@@ -378,7 +381,11 @@
 				<div
 					class="flex min-h-[300px] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--garis-halus)] bg-[var(--latar-input)] px-6 py-10 text-center"
 				>
-					<OrnamenMegaMendung posisi="kosong" kelas="mb-3" />
+					<div
+						class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--garis-halus)] bg-[var(--latar-kartu)] text-[var(--aksen-cyan)]"
+					>
+						<FileSearch class="h-6 w-6" aria-hidden="true" />
+					</div>
 					<p class="text-sm font-semibold text-[var(--teks-utama)]">
 						Menunggu Gambar untuk Diekstrak
 					</p>

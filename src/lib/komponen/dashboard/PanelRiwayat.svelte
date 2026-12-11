@@ -1,8 +1,7 @@
 <script lang="ts">
-	import OrnamenMegaMendung from '#lib/komponen/brand/OrnamenMegaMendung.svelte';
 	import { stateAplikasi } from '#lib/state/aplikasiState.svelte';
 	import { formatUkuranByte, formatWaktuIndonesia } from '#lib/utilities/format';
-	import { Lock, ShieldCheck, Trash2 } from '@lucide/svelte';
+	import { History, Lock, ShieldCheck, Trash2 } from '@lucide/svelte';
 </script>
 
 <div class="space-y-6">
@@ -59,7 +58,11 @@
 		<div
 			class="kartu-panel flex min-h-[260px] flex-col items-center justify-center rounded-2xl px-6 py-10 text-center"
 		>
-			<OrnamenMegaMendung posisi="kosong" kelas="mb-3" />
+			<div
+				class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--garis-halus)] bg-[var(--latar-input)] text-[var(--aksen-cyan)]"
+			>
+				<History class="h-6 w-6" aria-hidden="true" />
+			</div>
 			<p class="text-sm font-semibold text-[var(--teks-utama)]">Belum Ada Aktivitas Tercatat</p>
 			<p class="mt-1.5 max-w-md text-xs leading-relaxed text-[var(--teks-sekunder)]">
 				Riwayat akan menampilkan ringkasan metadata setelah Anda menjalankan operasi encode atau

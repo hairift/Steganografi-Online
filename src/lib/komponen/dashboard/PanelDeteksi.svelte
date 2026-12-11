@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { bacaFileGambarKeRgba, type DataGambarTerbaca } from '#lib/gambar/muatGambar';
-	import OrnamenMegaMendung from '#lib/komponen/brand/OrnamenMegaMendung.svelte';
 	import DropzoneGambar from '#lib/komponen/umum/DropzoneGambar.svelte';
 	import type { HasilDeteksiHeuristik, TingkatIndikasi } from '#lib/types';
 	import { formatDurasiMs } from '#lib/utilities/format';
@@ -244,7 +243,11 @@
 		<div
 			class="kartu-panel flex min-h-[250px] flex-col items-center justify-center rounded-2xl px-6 py-10 text-center"
 		>
-			<OrnamenMegaMendung posisi="kosong" kelas="mb-3" />
+			<div
+				class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--garis-halus)] bg-[var(--latar-input)] text-[var(--aksen-cyan)]"
+			>
+				<ShieldAlert class="h-6 w-6" aria-hidden="true" />
+			</div>
 			<p class="text-sm font-semibold text-[var(--teks-utama)]">
 				Unggah Gambar untuk Memeriksa Indikasi Steganografi
 			</p>
